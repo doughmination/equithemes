@@ -27,7 +27,7 @@
     --dough-panel-raised: #201c25;
     --dough-button-text: #0b0a0d;
     --dough-radius: 10px;
-    --dough-artwork: url("https://doughmination.gay/background.avif");
+    --dough-artwork: url("https://raw.githubusercontent.com/doughmination/equithemes/refs/heads/main/assets/background.avif");
     --dough-artwork-height: 480px;
     --dough-font: "Doughmination Plex", "IBM Plex Sans", system-ui, sans-serif;
 }

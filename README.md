@@ -14,7 +14,7 @@ A dark Discord theme based on doughmination.gay. It uses the site's near-black p
 
 Publish this folder in your repository. Open `doughmination.theme.css` on GitHub, copy its **Raw** URL, and add it under **Equicord → Themes → Online Themes**.
 
-The theme uses the website's backdrop by default. To serve the included copy from GitHub, open `assets/background.avif` in your repository, copy its **Raw** URL, and paste it into `--dough-artwork` in the stylesheet. Absolute URLs work with both local and online theme installs.
+The theme loads the website backdrop from this repository's `assets/background.avif` via GitHub Raw. If you host the image elsewhere, set `--dough-artwork` to its absolute URL so it works with both local and online installs.
 
 ## Customize
 
