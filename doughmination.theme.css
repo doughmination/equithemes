@@ -1,0 +1,151 @@
+/**
+ * @name Doughmination
+ * @description The dark palette, pink accents, and soft backdrop of doughmination.gay.
+ * @version 1.0.0
+ * @website https://doughmination.gay/
+ */
+
+/* doughmination.theme.css */
+
+@font-face {
+    font-family: "Doughmination Plex";
+    src: url("https://cdn.jsdelivr.net/npm/@fontsource-variable/ibm-plex-sans@5.2.8/files/ibm-plex-sans-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 700;
+    font-display: swap;
+}
+
+:root {
+    --dough-background: #0b0a0d;
+    --dough-raised: rgb(255 255 255 / 3.5%);
+    --dough-line: rgb(255 255 255 / 9%);
+    --dough-text: #ece9ef;
+    --dough-muted: #a49eab;
+    --dough-accent: #eb459e;
+    --dough-link: #ff8ac7;
+    --dough-accent-dim: color-mix(in srgb, var(--dough-accent) 14%, transparent);
+    --dough-panel: #16141a;
+    --dough-panel-raised: #201c25;
+    --dough-button-text: #0b0a0d;
+    --dough-radius: 10px;
+    --dough-artwork: url("https://doughmination.gay/background.avif");
+    --dough-artwork-height: 480px;
+    --dough-font: "Doughmination Plex", "IBM Plex Sans", system-ui, sans-serif;
+}
+
+/* Discord's dark appearances, including Midnight. */
+:is(.theme-dark, .theme-darker, .theme-midnight, .theme-amoled) {
+    --font-primary: var(--dough-font);
+    --font-display: var(--dough-font);
+
+    --background-base-lowest: var(--dough-background);
+    --background-base-lower: var(--dough-background);
+    --background-base-low: var(--dough-panel);
+    --background-surface-high: var(--dough-panel);
+    --background-surface-higher: var(--dough-panel-raised);
+    --background-surface-highest: var(--dough-panel-raised);
+    --background-primary: var(--dough-background);
+    --background-secondary: var(--dough-panel);
+    --background-secondary-alt: var(--dough-panel);
+    --background-tertiary: var(--dough-background);
+    --background-floating: var(--dough-panel);
+    --background-nested-floating: var(--dough-panel-raised);
+    --background-modifier-hover: var(--dough-raised);
+    --background-modifier-active: var(--dough-accent-dim);
+    --background-modifier-selected: var(--dough-accent-dim);
+    --background-modifier-accent: var(--dough-line);
+    --background-mod-faint: var(--dough-raised);
+    --background-mod-subtle: var(--dough-raised);
+    --background-mod-normal: var(--dough-accent-dim);
+    --background-mod-strong: var(--dough-accent-dim);
+    --chat-background: var(--dough-background);
+    --chat-background-default: var(--dough-panel);
+    --channeltextarea-background: var(--dough-panel);
+    --input-background: var(--dough-panel);
+    --modal-background: var(--dough-panel);
+    --modal-footer-background: var(--dough-background);
+    --border-faint: var(--dough-line);
+    --border-subtle: var(--dough-line);
+    --border-normal: var(--dough-line);
+
+    --text-primary: var(--dough-text);
+    --text-secondary: var(--dough-muted);
+    --text-normal: var(--dough-text);
+    --text-default: var(--dough-text);
+    --text-muted: var(--dough-muted);
+    --text-link: var(--dough-link);
+    --text-brand: var(--dough-link);
+    --header-primary: var(--dough-text);
+    --header-secondary: var(--dough-muted);
+    --channels-default: var(--dough-muted);
+    --channel-icon: var(--dough-muted);
+    --interactive-normal: var(--dough-muted);
+    --interactive-hover: var(--dough-text);
+    --interactive-active: var(--dough-text);
+
+    --brand-500: var(--dough-accent);
+    --brand-560: color-mix(in srgb, var(--dough-accent) 84%, white);
+    --brand-600: var(--dough-accent);
+    --brand-experiment: var(--dough-accent);
+    --control-brand-foreground: var(--dough-button-text);
+    --control-brand-background: var(--dough-accent);
+    --control-brand-background-hover: var(--brand-560);
+    --control-brand-background-active: var(--dough-accent);
+    --button-brand-background: var(--dough-accent);
+    --button-brand-background-hover: var(--brand-560);
+    --button-brand-background-active: var(--dough-accent);
+    --button-filled-brand-background: var(--dough-accent);
+    --button-filled-brand-background-hover: var(--brand-560);
+    --button-filled-brand-background-active: var(--dough-accent);
+    --button-filled-brand-text: var(--dough-button-text);
+    --focus-primary: var(--dough-accent);
+    --info-warning-foreground: #f0c16e;
+    --background-mentioned: var(--dough-accent-dim);
+    --background-mentioned-hover: color-mix(in srgb, var(--dough-accent) 20%, transparent);
+}
+
+/* Keep the artwork underneath the message scroller. */
+:is(.theme-dark, .theme-darker, .theme-midnight, .theme-amoled) [class^="chatContent_"] {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--dough-background);
+}
+
+:is(.theme-dark, .theme-darker, .theme-midnight, .theme-amoled) [class^="chatContent_"]::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: min(100%, var(--dough-artwork-height));
+    pointer-events: none;
+    background:
+        linear-gradient(to bottom, #0b0a0da6, #0b0a0de0 55%, var(--dough-background)),
+        radial-gradient(70% 60% at 20% 30%, var(--dough-accent-dim), transparent 70%),
+        var(--dough-artwork) center / cover no-repeat;
+}
+
+:is(.theme-dark, .theme-darker, .theme-midnight, .theme-amoled)
+    [class^="chatContent_"] :is([class^="messagesWrapper_"], [class^="scroller_"][data-list-id="chat-messages"]) {
+    background-color: transparent;
+}
+
+:is(.theme-dark, .theme-darker, .theme-midnight, .theme-amoled)
+    :is([class^="scrollableContainer_"], [class^="embedFull_"], [class^="jumpToPresentBar_"], [role="menu"]) {
+    border-radius: var(--dough-radius);
+    box-shadow: inset 0 0 0 1px var(--dough-line);
+}
+
+:is(.theme-dark, .theme-darker, .theme-midnight, .theme-amoled)
+    [class*="colorBrand_"][class*="lookFilled_"] {
+    color: var(--dough-button-text);
+}
+
+:is(.theme-dark, .theme-darker, .theme-midnight, .theme-amoled)
+    [class^="messageContent_"] a {
+    text-decoration-color: color-mix(in srgb, var(--dough-accent) 55%, transparent);
+    text-underline-offset: 0.2em;
+}
+
+:is(.theme-dark, .theme-darker, .theme-midnight, .theme-amoled)
+    [class^="messageContent_"] a:hover {
+    text-decoration-color: var(--dough-accent);
+}
